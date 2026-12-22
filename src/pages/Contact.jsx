@@ -1,4 +1,5 @@
-﻿import { profile } from "../data";
+import { profile } from "../data";
+import { SplitText } from "../components/fx";
 
 const socialIcons = {
   Email: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m4 7 8 6 8-6" /></svg>,
@@ -14,7 +15,8 @@ const reach = [
 export default function Contact() {
   return (
     <section className="wrap page-top contact-page">
-      <h1 className="page-title">Let’s talk.</h1>
+      <p className="kicker">Contact</p>
+      <h1 className="page-title"><SplitText text="Let’s talk." delay={0.6} stagger={0.05} /></h1>
       <p className="contact-intro">Email is the quickest way to reach me. I’m happy to talk about a role, a project, or an interesting problem.</p>
 
       <section className="contact-reach" aria-labelledby="contact-reach-title">

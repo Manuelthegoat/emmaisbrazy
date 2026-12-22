@@ -8,7 +8,7 @@ export const profile = {
   location: "Nigeria",
   timezone: "Africa/Lagos",
   available: true,
-  email: "emmanuel0xmtg@icloud.com", // ← change me
+  email: "hey@emmaisbrazy.com",
   resume: "/resume.pdf", // drop your PDF in /public/resume.pdf
   bio: [
     "I'm a frontend developer who takes on client projects and community-driven work, from brand sites and web apps to mobile interfaces.",
@@ -31,7 +31,7 @@ export const profile = {
       when: "Sep 2026 – Present",
       company: "Street Souk",
       role: "Mobile App Developer & Web/Ecommerce Manager",
-      logo: "https://www.streetsouk.com/_next/image?url=https%3A%2F%2Fzappie-public-prod.s3.eu-west-2.amazonaws.com%2Fmedia%2Fv1%2Fbusiness%2FrC02P37KfnzRHjBHbalfz%2Flogo%2FycSfAOaEhXspA3-UuX2uc%2Ffallback.jpg&w=128&q=75",
+      logo: "/assets/streetsouk/logo.webp",
       note: "Developing the mobile app and managing the web and ecommerce experience for Street Souk, an African streetwear community and discovery platform.",
     },
     {

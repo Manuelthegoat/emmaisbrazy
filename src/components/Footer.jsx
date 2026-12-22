@@ -1,17 +1,13 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data";
+import Stack from "./Stack";
 
-const logoPlaceholders = [
-  { label: "Techmint", mark: "TM", tone: "violet" },
-  { label: "Street Souk", mark: "SS", tone: "orange" },
-  { label: "Project partner", mark: "P", tone: "blue" },
-  { label: "Studio partner", mark: "S", tone: "lime" },
-  { label: "Community partner", mark: "C", tone: "pink" },
-  { label: "Client partner", mark: "A", tone: "gold" },
-  { label: "Creative partner", mark: "✳", tone: "cyan" },
-  { label: "Development partner", mark: "D", tone: "red" },
-];
+const LEVELS = {
+  chill: { label: "Chill", slip: 0.6 },
+  spicy: { label: "Spicy", slip: 0.28 },
+  impossible: { label: "Impossible", slip: 0 },
+};
 
 const winningLines = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -58,7 +54,10 @@ function scorePosition(board, aiTurn, cache) {
   return bestScore;
 }
 
-function chooseAiMove(board) {
+// slip = chance the AI ignores the best move and plays a random square instead.
+function chooseAiMove(board, slip = 0) {
+  const open = board.map((v, i) => (v ? null : i)).filter((i) => i !== null);
+  if (Math.random() < slip) return open[Math.floor(Math.random() * open.length)];
   const cache = new Map();
   let bestScore = -Infinity;
   const bestMoves = [];
@@ -80,12 +79,12 @@ function chooseAiMove(board) {
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const [logoOffsets, setLogoOffsets] = useState({});
+  const [level, setLevel] = useState("spicy");
   const [board, setBoard] = useState(Array(9).fill(null));
   const [score, setScore] = useState({ you: 0, ai: 0 });
   const [thinking, setThinking] = useState(false);
   const [round, setRound] = useState(0);
-  const [aiMessage, setAiMessage] = useState("Your move, emmaisbrazy. Try not to make it easy for me.");
+  const [aiMessage, setAiMessage] = useState("Your move. Try not to make it easy for me.");
   const winner = winnerOf(board);
   const draw = !winner && board.every(Boolean);
 
@@ -99,28 +98,6 @@ export default function Footer() {
     }
   };
 
-  const nudgeLogos = (event) => {
-    const pointer = { x: event.clientX, y: event.clientY };
-    const offsets = {};
-    event.currentTarget.querySelectorAll("[data-logo-index]").forEach((tile) => {
-      const rect = tile.getBoundingClientRect();
-      const dx = rect.left + rect.width / 2 - pointer.x;
-      const dy = rect.top + rect.height / 2 - pointer.y;
-      const distance = Math.hypot(dx, dy);
-      const reach = 260;
-      if (distance < reach) {
-        const force = ((reach - distance) / reach) ** 1.35;
-        const angle = Math.atan2(dy || 0.01, dx || 0.01);
-        offsets[tile.dataset.logoIndex] = {
-          x: Math.cos(angle) * force * 150,
-          y: Math.sin(angle) * force * 150,
-          rotate: Math.sign(dx || 1) * force * 24,
-        };
-      }
-    });
-    setLogoOffsets(offsets);
-  };
-
   const play = (index) => {
     if (board[index] || winner || draw || thinking) return;
     const next = [...board];
@@ -129,7 +106,7 @@ export default function Footer() {
     if (userWon) {
       setBoard(next);
       setScore((current) => ({ ...current, you: current.you + 1 }));
-      setAiMessage("Okay, beginner’s luck. Run it back?");
+      setAiMessage(level === "chill" ? "Okay, you got me. Try Spicy if you’re brave." : "Okay, beginner’s luck. Run it back?");
       return;
     }
     if (next.every(Boolean)) {
@@ -141,7 +118,7 @@ export default function Footer() {
     setThinking(true);
     setAiMessage("Hmm. Let me think… this might sting.");
     window.setTimeout(() => {
-      const aiMove = chooseAiMove(next);
+      const aiMove = chooseAiMove(next, LEVELS[level].slip);
       if (aiMove === undefined) {
         setThinking(false);
         return;
@@ -170,31 +147,15 @@ export default function Footer() {
 
   return (
     <footer className="footer wrap">
-      <section className="footer-playground" aria-label="Partners and a game of tic-tac-toe">
-        <div className="footer-logo-side">
-          <p className="footer-playground-prompt">Give the logos a nudge.</p>
-          <div className="footer-logo-field" onPointerMove={nudgeLogos} onPointerLeave={() => setLogoOffsets({})}>
-            {logoPlaceholders.map((logo, index) => {
-              const offset = logoOffsets[index] || { x: 0, y: 0, rotate: 0 };
-              return (
-                <div
-                  className={`footer-logo-placeholder footer-logo-${logo.tone}`}
-                  data-logo-index={index}
-                  key={logo.label}
-                  style={{ "--nudge-x": `${offset.x}px`, "--nudge-y": `${offset.y}px`, "--nudge-rotate": `${offset.rotate}deg` }}
-                  role="img"
-                  aria-label={`${logo.label} logo placeholder`}
-                  title={`${logo.label} logo placeholder`}
-                >
-                  <span>{logo.mark}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="footer-placeholder-note">Partner logo placeholders — yours can go here.</p>
-        </div>
+      <section className="footer-playground" aria-label="Games: Stacked and tic-tac-toe">
+        <Stack />
 
         <div className="footer-game">
+          <div className="footer-game-levels" role="radiogroup" aria-label="Difficulty">
+            {Object.entries(LEVELS).map(([key, l]) => (
+              <button key={key} type="button" role="radio" aria-checked={level === key} className={level === key ? "on" : ""} onClick={() => { setLevel(key); resetGame(); setScore({ you: 0, ai: 0 }); }}>{l.label}</button>
+            ))}
+          </div>
           <div className="footer-game-score" aria-live="polite">
             <span>You {score.you} – {score.ai} AI</span>
             <span className="footer-game-status">{winner ? (winner === "X" ? "You win!" : "AI wins") : draw ? "Draw" : thinking ? "AI is thinking…" : "Your turn"}</span>
@@ -217,7 +178,8 @@ export default function Footer() {
         </div>
       </section>
 
-      <p className="footer-kicker">Have a project in mind?</p>
+      <p className="kicker footer-kicker">Have a project in mind?</p>
+      <h2 className="footer-big">Let’s make something <em>people keep using.</em></h2>
       <button className="footer-mail" onClick={copy} data-cursor={copied ? "Copied" : "Copy"}>
         {profile.email}
       </button>

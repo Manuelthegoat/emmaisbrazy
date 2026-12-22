@@ -1,4 +1,6 @@
-﻿import { sidequests } from "../sidequests";
+import { sidequests } from "../sidequests";
+import { Reveal, SplitText, Tilt } from "../components/fx";
+import Reel from "../components/Reel";
 
 function SidequestArtwork({ theme }) {
   if (theme === "camera") {
@@ -28,13 +30,15 @@ function SidequestArtwork({ theme }) {
 export default function Sidequests() {
   return (
     <section className="wrap page-top sidequests-page">
-      <p className="sidequests-kicker">SIDEQUESTS / 001</p>
-      <h1 className="page-title">Life outside the code.</h1>
-      <p className="sidequests-intro">I like making things in more than one medium. Here are a couple of creative lanes I’ve been exploring.</p>
+      <p className="kicker">Sidequests / 001</p>
+      <h1 className="page-title"><SplitText text="Life outside the code." delay={0.6} stagger={0.03} /></h1>
+      <p className="sidequests-intro">I like making things in more than one medium. When I'm not building, I'm shooting and directing video. Here's the work.</p>
 
       <div className="sidequests-grid">
-        {sidequests.map((item) => (
-          <article className={`sidequest-card sidequest-${item.theme}`} key={item.number}>
+        {sidequests.map((item, index) => (
+          <Reveal key={item.number} delay={index * 0.12}>
+          <Tilt className="card-tilt" max={7}>
+          <article className={`sidequest-card sidequest-${item.theme}`}>
             <div className="sidequest-card-top">
               <span>{item.label}</span>
               <span>{item.number}</span>
@@ -46,8 +50,12 @@ export default function Sidequests() {
               <span className="sidequest-detail">{item.detail}</span>
             </div>
           </article>
+          </Tilt>
+          </Reveal>
         ))}
       </div>
+
+      <Reel />
     </section>
   );
 }

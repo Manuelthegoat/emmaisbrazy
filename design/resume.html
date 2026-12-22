@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Source for public/resume.pdf (A4, one page). Edit, then re-export the PDF. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Uwadiegwu Emmanuel: Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #121118; --mute: #5d5a66; --line: #e4e1da; --accent: #ff5b2e; --accent-2: #7a5cff; --paper: #fdfcf9; }
+  html, body { width: 210mm; height: 297mm; background: var(--paper); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; font-size: 8.9pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; overflow: hidden; }
+  .page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.2mm; background: linear-gradient(90deg, var(--accent), #ff3d7f 55%, var(--accent-2)); }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6mm; padding-bottom: 5mm; border-bottom: 1px solid var(--ink); }
+  .name { font-family: "Unbounded", sans-serif; font-size: 25pt; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+  .aka { display: inline-block; margin-top: 2.6mm; padding: 0.6mm 2.6mm 0.9mm; border-radius: 2mm; background: var(--accent); color: #fff; font-family: "Unbounded", sans-serif; font-size: 8pt; font-weight: 600; transform: rotate(-2deg); }
+  .title { margin-top: 2.4mm; font-size: 10.5pt; font-weight: 600; }
+  .contact { display: grid; gap: 0.8mm; text-align: right; font-size: 8.3pt; }
+  .contact span { color: var(--mute); }
+
+  .summary { margin: 4.4mm 0 1mm; font-size: 9.6pt; line-height: 1.5; }
+
+  .cols { display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; margin-top: 3mm; }
+  h2 { display: flex; align-items: center; gap: 2.4mm; margin: 4.4mm 0 2.4mm; font-family: "JetBrains Mono", monospace; font-size: 7.4pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2 b { color: var(--accent); font-weight: 600; }
+
+  .item { margin-bottom: 3.2mm; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item-head h3 { font-size: 9.8pt; font-weight: 700; letter-spacing: -0.01em; }
+  .item-head .when { flex: none; color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 7.4pt; }
+  .role { color: var(--accent); font-weight: 600; font-size: 8.8pt; }
+  ul { margin-top: 1mm; padding-left: 3.6mm; }
+  li { margin-bottom: 0.6mm; }
+  li::marker { color: var(--accent); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 5mm; }
+  .proj h3 { font-size: 9pt; font-weight: 700; }
+  .proj .stack { color: var(--accent-2); font-family: "JetBrains Mono", monospace; font-size: 6.9pt; }
+  .proj p { color: #2c2a33; font-size: 8.3pt; line-height: 1.38; }
+  .proj .url { color: var(--mute); font-size: 7.6pt; }
+
+  aside .item h3 { font-size: 9pt; }
+  aside .item p { font-size: 8.3pt; color: #2c2a33; }
+  .skills { display: grid; gap: 2.2mm; }
+  .skills div b { display: block; margin-bottom: 0.6mm; font-family: "JetBrains Mono", monospace; font-size: 6.9pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips span { padding: 0.3mm 1.8mm 0.5mm; border: 1px solid var(--line); border-radius: 10mm; font-size: 7.8pt; background: #fff; }
+  .clients { font-size: 8.3pt; color: #2c2a33; }
+  .quote { margin-top: 4mm; padding: 3mm 3.4mm; border-radius: 2.4mm; background: var(--ink); color: #f3efe6; }
+  .quote p { font-family: "Unbounded", sans-serif; font-size: 8.4pt; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+  .quote span { display: block; margin-top: 1.6mm; color: #a8a3b3; font-size: 7pt; font-family: "JetBrains Mono", monospace; }
+
+  footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1 class="name">Uwadiegwu<br />Emmanuel</h1>
+      <span class="aka">aka emmaisbrazy</span>
+      <p class="title">Software Engineer · Web, Mobile &amp; Blockchain</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:hey@emmaisbrazy.com">hey@emmaisbrazy.com</a>
+      <a href="https://www.emmaisbrazy.com">emmaisbrazy.com</a>
+      <a href="https://github.com/Manuelthegoat">github.com/Manuelthegoat</a>
+      <a href="https://x.com/emmaisbrazy">x.com/emmaisbrazy</a>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </header>
+
+  <p class="summary">Software engineer and computer science student at the University of Nigeria, Nsukka. I build web, mobile and onchain products end to end, from the interface and API to the data and deployment, with React, Next.js, React Native, Express, Supabase and Solidity. I also shoot and direct video, which shapes how I think about motion, pacing and the details people notice.</p>
+
+  <div class="cols">
+    <main>
+      <h2><b>01</b> Experience</h2>
+
+      <div class="item">
+        <div class="item-head"><h3>Street Souk</h3><span class="when">Sep 2026 – Present</span></div>
+        <p class="role">Mobile App Developer &amp; Web/Ecommerce Manager</p>
+        <ul>
+          <li>Building the Street Souk mobile app in React Native and Expo: the shop, stories, SS TV, events and the Street Souk Convention in one place.</li>
+          <li>Managing the web and ecommerce experience for the African streetwear community and discovery platform.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><h3>Techmint Africa</h3><span class="when">2022 – 2025</span></div>
+        <p class="role">Frontend Developer</p>
+        <ul><li>Built and maintained web interfaces as part of the company's product development work.</li></ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><h3>Codefunky</h3><span class="when">2022 – 2023</span></div>
+        <p class="role">Fullstack Developer</p>
+        <ul><li>Full-stack development for client web apps and sites, from React frontends to Node.js APIs.</li></ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><h3>Independent</h3><span class="when">Ongoing</span></div>
+        <p class="role">Developer · Videographer &amp; Director</p>
+        <ul>
+          <li>Building web, mobile and onchain products, including a smart-contract task escrow system and decentralised identity verification.</li>
+          <li>Shooting and directing music videos, event films, short films and brand content.</li>
+        </ul>
+      </div>
+
+      <h2><b>02</b> Selected projects</h2>
+      <div class="projects">
+        <div class="proj"><h3>Street Souk app</h3><div class="stack">REACT NATIVE · EXPO</div><p>Shop independent brands, watch SS TV and get into the convention.</p></div>
+        <div class="proj"><h3>Dani's Very Own</h3><div class="stack">REACT · SUPABASE</div><p>Storefront and illustrated archive for a fashion label. <span class="url">danisveryown.com</span></p></div>
+        <div class="proj"><h3>Sabiplex</h3><div class="stack">REACT · NEXT.JS · MOTION</div><p>Learning platform: learn from people who know the journey.</p></div>
+        <div class="proj"><h3>Identifii</h3><div class="stack">SOLIDITY · NEXT.JS · PRISMA</div><p>Decentralised identity verification, built for a blockathon.</p></div>
+        <div class="proj"><h3>Connect Four for Toyan</h3><div class="stack">NEXT.JS · TYPESCRIPT · EXPRESS</div><p>Online game with an AI opponent, multiplayer and spectating.</p></div>
+        <div class="proj"><h3>Assure</h3><div class="stack">NEXT.JS · TYPESCRIPT</div><p>Company website. <span class="url">forassure.com</span></p></div>
+      </div>
+    </main>
+
+    <aside>
+      <h2><b>03</b> Education</h2>
+      <div class="item">
+        <h3>University of Nigeria, Nsukka</h3>
+        <p>B.Sc. Computer Science · CGPA 4.0</p>
+        <p class="mono" style="color:var(--mute);font-size:7.2pt">2022 – 2026</p>
+      </div>
+      <div class="item">
+        <h3>Aptech Computer Education</h3>
+        <p>Diploma in Information Systems Management</p>
+        <p class="mono" style="color:var(--mute);font-size:7.2pt">2020 – 2022</p>
+      </div>
+
+      <h2><b>04</b> Skills</h2>
+      <div class="skills">
+        <div><b>Languages</b><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Solidity</span><span>Rust</span><span>HTML &amp; CSS</span></div></div>
+        <div><b>Frontend</b><div class="chips"><span>React</span><span>Next.js</span><span>Vite</span><span>Tailwind</span><span>Motion</span></div></div>
+        <div><b>Mobile</b><div class="chips"><span>React Native</span><span>Expo</span></div></div>
+        <div><b>Backend</b><div class="chips"><span>Node.js</span><span>Express</span><span>Supabase</span><span>Firebase</span><span>Prisma</span></div></div>
+        <div><b>Web3</b><div class="chips"><span>Arbitrum</span><span>Lisk</span><span>Thirdweb</span></div></div>
+        <div><b>Tools</b><div class="chips"><span>Git</span><span>Figma</span><span>Vercel</span></div></div>
+      </div>
+
+      <h2><b>05</b> Video</h2>
+      <p class="clients">Shot and directed for Bryicee, Redden Original, Street Souk, Flat8, The Group Collective, MAVO Live and Dani's Very Own.</p>
+
+      <div class="quote">
+        <p>“When a man says yes, his chi says yes also.”</p>
+        <span>Onye kwe, chi ya ekwe · Igbo proverb</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer><span>UWADIEGWU EMMANUEL · RESUME</span><span>EMMAISBRAZY.COM</span></footer>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import ProjectGrid from "../components/ProjectGrid";
+import { SplitText } from "../components/fx";
 import { projects } from "../projects";
 
 const kinds = ["All", ...new Set(projects.map((project) => project.kind))];
@@ -22,8 +23,8 @@ export default function Work() {
 
   return (
     <section className="section wrap page-top work-page">
-      <p className="work-eyebrow">SELECTED PROJECTS</p>
-      <h1 className="page-title">Work</h1>
+      <p className="kicker work-eyebrow">Selected projects · {projects.length}</p>
+      <h1 className="page-title"><SplitText text="Work" delay={0.6} stagger={0.07} /></h1>
       <label className="work-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects" aria-label="Search projects" />

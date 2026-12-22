@@ -1,4 +1,4 @@
-﻿export const sidequests = [
+export const sidequests = [
   {
     number: "01",
     title: "Videography",

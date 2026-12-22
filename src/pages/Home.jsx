@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
-import Field from "../components/Field";
+import Hero from "../components/Hero";
 import ProjectGrid from "../components/ProjectGrid";
 import Marquee from "../components/Marquee";
+import PhoneRing from "../components/PhoneRing";
+import { Reveal, ScrollWords, SplitText, Tilt } from "../components/fx";
 import { profile } from "../data";
 import { projects } from "../projects";
 
@@ -16,59 +17,69 @@ function SocialIcon({ name }) {
 
 export default function Home() {
   const words = Object.values(profile.skills).flat();
+  const featured = projects.find((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured).slice(0, 3);
   const socials = profile.socials.filter((social) => {
     try { return new URL(social.href).pathname !== "/"; }
     catch { return false; }
   });
+
   return (
     <>
-      <section className="hero home-hero">
-        <Field />
-        <div className="hero-inner wrap">
-          <motion.div className="hero-row intro-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }}>
-            <h1 className="intro-copy"><span className="intro-lead">Hey there, I’m <span className="name-font intro-handle">Emmanuel</span>.</span><span className="intro-detail">I’m known as <span className="name-font intro-handle">emmaisbrazy</span> on the internet, and I’m a software engineer in Nigeria. I like building useful things and solving problems, especially when the result feels good enough that people want to keep using it. I work across web, mobile, backend, and blockchain with React, Next.js, Vite, React Native, Express, Supabase, Solidity, and Rust.</span></h1>
-          </motion.div>
-        </div>
-      </section>
+      <Hero />
+
+      <Marquee words={words} />
+
+      {featured && <PhoneRing project={featured} />}
 
       <section className="section wrap home-projects" id="work">
         <div className="sec-head">
           <div>
-            <p className="projects-kicker">A FEW THINGS I’VE MADE</p>
-            <h2>Side projects</h2>
+            <p className="kicker">A few more things I've made</p>
+            <h2 className="sec-title"><SplitText text="Selected work" inView stagger={0.03} /></h2>
           </div>
           <Link to="/work" className="ulink">View all projects ↗</Link>
         </div>
-        <ProjectGrid items={projects.slice(0, 3)} />
+        <ProjectGrid items={rest} />
+      </section>
+
+      <section className="section wrap statement">
+        <p className="kicker">Philosophy</p>
+        <blockquote className="statement-quote">
+          <ScrollWords className="statement-text" text="“When a man says yes, his chi says yes also.”" />
+          <Reveal as="footer" className="statement-source">
+            <span lang="ig" className="name-font">Onye kwe, chi ya ekwe.</span>
+            <cite>Igbo proverb, as told by Chinua Achebe in <i>Things Fall Apart</i></cite>
+          </Reveal>
+        </blockquote>
+        <Reveal className="statement-foot">
+          <p className="lead">I take it literally. Say yes to the idea, then do the work until it ships.</p>
+          <Link to="/about" className="ulink">More about me</Link>
+        </Reveal>
       </section>
 
       {socials.length > 0 && (
         <section className="section wrap home-socials" aria-labelledby="find-online-title">
           <div className="socials-heading">
-            <p className="projects-kicker">LET’S CONNECT</p>
-            <h2 id="find-online-title">Find me online</h2>
+            <p className="kicker">Let's connect</p>
+            <h2 id="find-online-title" className="sec-title">Find me online</h2>
           </div>
           <div className="social-cards">
-            {socials.map((social) => (
-              <a className="social-card" key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`Visit my ${social.label} profile`}>
-                <span className="social-icon"><SocialIcon name={social.label} /></span>
-                <span className="social-name">{social.label}</span>
-                <span className="social-arrow" aria-hidden="true">↗</span>
-              </a>
+            {socials.map((social, i) => (
+              <Reveal key={social.label} delay={i * 0.08}>
+                <Tilt className="social-tilt">
+                  <a className="social-card" href={social.href} target="_blank" rel="noreferrer" aria-label={`Visit my ${social.label} profile`}>
+                    <span className="social-icon"><SocialIcon name={social.label} /></span>
+                    <span className="social-name">{social.label}</span>
+                    <span className="social-handle">{social.href.replace(/^https?:\/\/(www\.)?/, "")}</span>
+                    <span className="social-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </Tilt>
+              </Reveal>
             ))}
           </div>
         </section>
       )}
-
-      <Marquee words={words} />
-
-      <section className="section wrap split">
-        <h2>Built to be used, not just looked at.</h2>
-        <div>
-          <p className="lead">{profile.bio[0]}</p>
-          <Link to="/about" className="ulink">More about me</Link>
-        </div>
-      </section>
     </>
   );
 }

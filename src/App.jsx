@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "motion/react";
 import Nav from "./components/Nav";
 import Palette from "./components/Palette";
+import Cursor from "./components/Cursor";
 import Page from "./components/Page";
 import { startScroll } from "./lib/scroll";
 import Home from "./pages/Home";
@@ -32,7 +33,8 @@ export default function App() {
 
   return (
     <>
-      <Nav onPalette={() => setPalette(true)} />
+      <Cursor />
+      <Nav />
       <Palette open={palette} onClose={() => setPalette(false)} />
       <AnimatePresence mode="wait">
         <Page key={location.pathname}>
