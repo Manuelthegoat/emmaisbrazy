@@ -46,14 +46,13 @@ export default function Home() {
       <section className="section wrap statement">
         <p className="kicker">Philosophy</p>
         <blockquote className="statement-quote">
-          <ScrollWords className="statement-text" text="“When a man says yes, his chi says yes also.”" />
+          <ScrollWords className="statement-text" text="“Build things that make people stop and look, create things that make people think, and leave behind work that speaks long after you've moved on.”" />
           <Reveal as="footer" className="statement-source">
-            <span lang="ig" className="name-font">Onye kwe, chi ya ekwe.</span>
-            <cite>Igbo proverb, as told by Chinua Achebe in <i>Things Fall Apart</i></cite>
+            <cite>A reminder for the developer, creator and entrepreneur in you</cite>
           </Reveal>
         </blockquote>
         <Reveal className="statement-foot">
-          <p className="lead">I take it literally. Say yes to the idea, then do the work until it ships.</p>
+          <p className="lead">Apps, sites, films: the medium changes, the goal doesn't.</p>
           <Link to="/about" className="ulink">More about me</Link>
         </Reveal>
       </section>
